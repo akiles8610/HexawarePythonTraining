@@ -1,0 +1,10 @@
+employid=1
+name="Akiles"
+age=21
+salary=30000
+employ_active=True
+print("EMploye_id:",employid)
+print("Employe_name:",name)
+print("employe_age:",age)
+print("employe_salary:",salary)
+print("Active_status:",employ_active)
