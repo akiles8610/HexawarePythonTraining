@@ -1,4 +1,0 @@
-numbers=(1,2,3,4,5,)
-print("len:",len(numbers))
-print("max:",max(numbers))
-print("min:",min(numbers))
