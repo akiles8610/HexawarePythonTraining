@@ -1,0 +1,61 @@
+# Hospital Appointment Desk – Day 1 Assignment
+
+## Objective
+To implement searching, sorting, duplicate detection, Stack, Queue, and Dynamic Programming algorithms for managing hospital appointments efficiently.
+
+## Task 1 – Patient ID Searching
+Implemented Linear Search and Binary Search to find patient records using patient IDs in a dataset of 20,000 records.
+
+- Linear Search checks records one by one.
+- Binary Search repeatedly divides the sorted list into halves.
+- Binary Search is more efficient for repeated lookups in sorted data.
+
+## Task 2 – Sorting Appointments
+Implemented Selection Sort and Quick Sort to arrange appointments by urgency and arrival time.
+
+- Higher urgency appointments are displayed first.
+- When urgency is equal, earlier arrival time is given priority.
+- Compared the number of swaps and execution time.
+
+## Task 3 – Double-Booking Detection
+Used a Set (Hash Set) to detect duplicate appointments using patient ID and appointment start time.
+
+A Set provides average O(1) lookup and insertion, making it more efficient than repeatedly scanning a list.
+
+## Task 4 – Stack and Queue
+Implemented both data structures from scratch without using library collections.
+
+- Queue follows FIFO and manages walk-in patient tokens.
+- Stack follows LIFO and maintains recently viewed patient history.
+
+## Task 5 – Dynamic Programming
+Implemented Greedy and Dynamic Programming approaches to find the maximum number of non-overlapping appointments a doctor can attend during a shift.
+
+- Greedy selects appointments based on earliest finishing time.
+- Dynamic Programming compares including and excluding each appointment.
+- Both approaches can find the maximum appointment count for this unweighted scheduling problem.
+
+## Complexity Comparison
+
+| Task | Algorithm | Best | Average | Worst | Extra Space |
+|---|---|---|---|---|---|
+| Searching | Linear Search | O(1) | O(n) | O(n) | O(1) |
+| Searching | Binary Search | O(1) | O(log n) | O(log n) | O(1) |
+| Sorting | Selection Sort | O(n²) | O(n²) | O(n²) | O(n) including copy |
+| Sorting | Quick Sort | O(n log n) | O(n log n) | O(n²) | O(n) including copy and recursion |
+| Duplicate Detection | Hash Set | O(n) average total | O(n) average total | O(n²) theoretical total | O(n) |
+| Queue | Manual Queue | O(1) enqueue | O(n) dequeue | O(n) dequeue | O(n) |
+| Stack | Manual Stack | O(1) push/pop | O(1) push/pop | O(1) push/pop | O(n) |
+| Scheduling | Greedy | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Scheduling | Dynamic Programming | O(n log n) | O(n log n) | O(n log n) | O(n) |
+
+## Sorting Trace – Selection Sort
+
+Example: Sort appointments by urgency in descending order.
+
+Initial array:
+
+[3, 5, 2, 4]
+
+Pass 1:
+[5, 3, 2]

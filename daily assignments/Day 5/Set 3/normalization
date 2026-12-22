@@ -1,0 +1,65 @@
+Task 1 – Database Normalisation to 3NF
+1. Understand the problem
+Initially, the hospital stores everything in one wide table:
+Patient	Address	Doctor	Department	VisitDate	Diagnosis	Prescription	BillAmount	Notes
+Arun	Coimbatore	Dr. Ravi	Cardiology	2026-12-01	Fever	Medicine A	1500	Follow-up
+Priya	Chennai	Dr. Kumar	Neurology	2026-12-02	Migraine	Medicine B	2000	Rest
+Arun	Coimbatore	Dr. Ravi	Cardiology	2026-12-10	Fever	Medicine C	1000	Review
+This structure creates:
+- Insertion anomaly: Cannot add a doctor without recording a patient visit.
+- Update anomaly: Changing a doctor's department requires updating multiple rows.
+- Deletion anomaly: Deleting a patient's only visit may also remove their patient information.
+2. Decompose into five tables
+We'll create these five relational tables.
+1. Patient
+Column	Key
+PatientID	PK
+PatientName	
+Address	
+2. Department
+Column	Key
+DepartmentID	PK
+DepartmentName	
+3. Doctor
+Column	Key
+DoctorID	PK
+DoctorName	
+DepartmentID	FK
+4. Visit
+Column	Key
+VisitID	PK
+PatientID	FK
+DoctorID	FK
+VisitDate	
+Diagnosis	
+Prescription	
+Status	Default: Open
+5. Billing
+Column	Key
+BillingID	PK
+VisitID	FK, UNIQUE
+BillAmount	
+Clinical notes will be stored separately in MongoDB because they may have variable structures.
+3. Explain the decomposition steps
+Step 1 – First Normal Form (1NF)
+- Remove repeating groups.
+- Ensure every column contains atomic values.
+- Give each record a unique identifier.
+Step 2 – Second Normal Form (2NF)
+- Ensure all non-key attributes depend on the complete primary key.
+- Use separate identifiers for patients, doctors and departments.
+Step 3 – Third Normal Form (3NF)
+- Remove transitive dependencies.
+- Doctor's department information belongs in the Department table through Doctor.
+- Billing information belongs in the Billing table rather than being repeated for every visit.
+4. ER diagram
+#chatgpt-mermaid-_r_2ei_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2ei_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2ei_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2ei_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2ei_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2ei_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2ei_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2ei_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2ei_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2ei_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2ei_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2ei_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2ei_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2ei_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2ei_ p{margin:0;}#chatgpt-mermaid-_r_2ei_ .entityBox{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2ei_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2ei_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-_r_2ei_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_2ei_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2ei_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2ei_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2ei_ .edgeLabel .label{fill:rgb(31, 78, 148);font-size:14px;}#chatgpt-mermaid-_r_2ei_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2ei_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-_r_2ei_ .node rect,#chatgpt-mermaid-_r_2ei_ .node circle,#chatgpt-mermaid-_r_2ei_ .node ellipse,#chatgpt-mermaid-_r_2ei_ .node polygon{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2ei_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-_r_2ei_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-_r_2ei_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_2ei_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2ei_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2ei_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2ei_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2ei_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2ei_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2ei_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2ei_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2ei_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}PATIENTintPatientIDPKstringPatientNamestringAddressVISITintVisitIDPKintPatientIDFKintDoctorIDFKdateVisitDatestringDiagnosisstringPrescriptionstringStatusDOCTORintDoctorIDPKstringDoctorNameintDepartmentIDFKDEPARTMENTintDepartmentIDPKstringDepartmentNameBILLINGintBillingIDPKintVisitIDFKdecimalBillAmountmakeshandlescontainsgenerates
+
+
+
+
+
+5. Three assumptions
+1. Each patient can have multiple visits, but every visit belongs to one patient.
+2. Each doctor belongs to one department, and each visit is handled by one doctor.
+3. Each visit generates at most one billing record. Clinical notes can contain different fields and are stored in MongoDB.

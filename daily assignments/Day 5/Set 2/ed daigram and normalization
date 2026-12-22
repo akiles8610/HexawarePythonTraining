@@ -1,0 +1,83 @@
+1. Understand the original spreadsheet
+The bank stores all information in one spreadsheet:
+Customer	Address	Account No.	Account Type	Branch	Manager	Balance
+Arun	Coimbatore	A101	Savings	Gandhipuram	Ravi	25000
+Priya	Chennai	A102	Current	RS Puram	Kumar	50000
+Arun	Coimbatore	A103	Savings	Gandhipuram	Ravi	15000
+Kumar	Udumalpet	A104	Savings	Peelamedu	Ravi	30000
+Other columns include last transaction text.
+
+Problem: Customer, branch and manager details are repeated across multiple account records.
+2. Identify the anomalies
+Anomaly	Explanation
+Insert anomaly	Cannot add a branch without creating an account record.
+Update anomaly	Changing a manager's details requires updating multiple rows.
+Delete anomaly	Deleting the only account associated with a customer could remove the customer's details too.
+3. Normalise the spreadsheet
+We'll divide the spreadsheet into six relational tables.
+
+Table 1 – Customer
+CustomerID (PK)	CustomerName	Address
+1	Arun	Coimbatore
+2	Priya	Chennai
+3	Kumar	Udumalpet
+Table 2 – Branch
+BranchID (PK)	BranchName
+1	Gandhipuram
+2	RS Puram
+3	Peelamedu
+Table 3 – RelationshipManager
+ManagerID (PK)	ManagerName	BranchID (FK)
+1	Ravi	1
+2	Kumar	2
+3	Suresh	3
+Table 4 – AccountType
+AccountTypeID (PK)	AccountTypeName
+1	Savings
+2	Current
+Table 5 – Account
+AccountID (PK)	AccountNumber (Unique)	CustomerID (FK)	AccountTypeID (FK)	BranchID (FK)	ManagerID (FK)	Balance
+1	A101	1	1	1	1	25000
+2	A102	2	2	2	2	50000
+3	A103	1	1	1	1	15000
+4	A104	3	1	3	3	30000
+Table 6 – AccountActivity
+
+Activity logs such as login events and transaction descriptions will be stored separately in MongoDB rather than as repeated free-text fields in the Account table.
+4. Identify candidate keys and composite keys
+A candidate key is a column or combination of columns that uniquely identifies a record.
+Table	Candidate key	Primary key
+Customer	CustomerID	CustomerID
+Branch	BranchID	BranchID
+RelationshipManager	ManagerID	ManagerID
+AccountType	AccountTypeID	AccountTypeID
+Account	AccountID, AccountNumber	AccountID
+Composite key example:
+
+If a bank supports joint accounts, we'll create an additional table called AccountCustomer.
+AccountID (PK, FK)	CustomerID (PK, FK)
+1	1
+1	2
+2	3
+Here, the combination (AccountID, CustomerID) is the composite primary key.
+
+It allows multiple customers to own an account and customers to own multiple accounts.
+5. ER diagram
+edrawmax.wondershare.com
+
+
+Relationships:
+1. Customer → Account: One-to-Many.
+2. AccountType → Account: One-to-Many.
+3. Branch → Account: One-to-Many.
+4. Branch → RelationshipManager: One-to-Many.
+5. RelationshipManager → Account: One-to-Many.
+6. Account → AccountActivity: One-to-Many conceptually, with activity documents stored in MongoDB.
+6. Why is this 3NF / BCNF?
+- Every table has a primary key.
+- Customer information depends on CustomerID.
+- Branch information depends on BranchID.
+- Manager information depends on ManagerID.
+- Account information depends on AccountID.
+- AccountNumber is an alternate candidate key and uniquely identifies an account.
+Each determinant in these relations is a candidate key, so the proposed relational design satisfies BCNF, assuming the stated functional dependencies.

@@ -1,0 +1,279 @@
+# SET 3 – COURIER HUB ROUTING AND DELIVERY PLANNING
+
+## Business Scenario
+A courier company optimises hub-to-hub routing and delivery-window planning across a national network. The system uses data structures and algorithms to manage hubs, track parcels, find efficient routes and analyse parcel traffic.
+
+---
+
+## TASK 1 – BINARY SEARCH TREE (BST)
+
+**Objective:** Store hub codes in a BST and implement insertion, searching and height calculation.
+
+### Algorithm
+1. Create a node containing a hub code.
+2. Insert the first hub code as the root.
+3. If the new code is smaller than the current node, move left.
+4. If the new code is greater, move right.
+5. Repeat until an empty position is found.
+6. Search by comparing the required code with each node.
+7. Calculate height using the maximum height of the left and right subtrees.
+
+### Example
+Insertion order: `[50, 30, 70, 20, 40, 60, 80]`
+
+Inorder traversal: `20 30 40 50 60 70 80`
+
+- Search 40: Found
+- Search 90: Not Found
+- Balanced tree height: 2 edges
+- Sorted input `[10, 20, 30, 40, 50, 60, 70]`: Height = 6 edges
+
+### Explanation
+Inorder traversal displays hub codes in ascending order. When sorted values are inserted into a normal BST, the tree becomes skewed like a linked list. This increases searching time.
+
+### Time Complexity
+- Insertion: Average O(log n), worst O(n)
+- Searching: Average O(log n), worst O(n)
+- Height calculation: O(n)
+
+### Algorithm Choice
+BST is suitable for storing hub codes because it supports insertion and searching while maintaining ordered data.
+
+---
+
+## TASK 2 – HASH MAP
+
+**Objective:** Store parcel tracking numbers using a hash map and detect parcels scanned twice at the same hub.
+
+### Algorithm
+1. Create an empty dictionary.
+2. Read the parcel tracking number and hub name.
+3. Create a combined key using `(tracking_number, hub)`.
+4. Check whether the key already exists.
+5. If it exists, report a duplicate scan.
+6. Otherwise, insert the key into the dictionary.
+
+### Example Input
+
+| Tracking Number | Hub |
+|---|---|
+| TRK101 | Chennai |
+| TRK102 | Coimbatore |
+| TRK103 | Madurai |
+| TRK101 | Chennai |
+| TRK104 | Salem |
+| TRK102 | Coimbatore |
+| TRK101 | Bangalore |
+
+### Output
+Duplicate scans:
+- TRK101 scanned twice at Chennai.
+- TRK102 scanned twice at Coimbatore.
+
+TRK101 scanned at Chennai and Bangalore is not considered a duplicate because the hub is different.
+
+### Explanation
+A Python dictionary uses hashing to store and retrieve data efficiently. Combining the tracking number and hub ensures that duplicate scans are detected only when both values match.
+
+### Time Complexity
+- Insertion: Average O(1)
+- Searching: Average O(1)
+- Processing all scans: Average O(n)
+
+### Algorithm Choice
+Hash maps are suitable for parcel tracking because they provide fast lookup and duplicate detection.
+
+---
+
+## TASK 3 – GRAPH, BFS AND DFS
+
+**Objective:** Represent 10 courier hubs using an adjacency list, find the shortest route using BFS and identify reachable hubs using DFS.
+
+### Hubs
+H1 – Chennai (Central Depot)  
+H2 – Coimbatore  
+H3 – Madurai  
+H4 – Salem  
+H5 – Trichy  
+H6 – Bangalore  
+H7 – Hyderabad  
+H8 – Kochi  
+H9 – Vellore  
+H10 – Tirunelveli
+
+### Adjacency List
+
+```python
+graph = {
+    "H1": ["H2", "H3"],
+    "H2": ["H4", "H5"],
+    "H3": ["H5", "H8"],
+    "H4": ["H6"],
+    "H5": ["H6", "H7"],
+    "H6": ["H9"],
+    "H7": ["H9"],
+    "H8": ["H10"],
+    "H9": ["H10"],
+    "H10": []
+}
+```
+
+### BFS – Breadth-First Search
+
+BFS explores the graph level by level using a queue.
+
+**Steps:**
+1. Start from the source hub.
+2. Add it to the queue.
+3. Remove the first hub from the queue.
+4. Visit its unvisited neighbours.
+5. Add those neighbours to the queue.
+6. Continue until the destination is reached.
+
+**Shortest Route:**
+
+H1 → H3 → H8 → H10
+
+Number of hops = 3.
+
+### DFS – Depth-First Search
+
+DFS explores one path deeply before backtracking. It uses recursion or a stack.
+
+**Steps:**
+1. Start from the central depot H1.
+2. Mark H1 as visited.
+3. Visit an unvisited neighbouring hub.
+4. Continue exploring deeper.
+5. Backtrack when no unvisited neighbour remains.
+
+**Output:** All 10 hubs are reachable from H1.
+
+### Explanation
+BFS is used to find the shortest path in terms of hops when every route has equal cost. DFS is used to explore all reachable hubs.
+
+### Time Complexity
+- BFS: O(V + E)
+- DFS: O(V + E)
+
+Here, V represents vertices (hubs) and E represents edges (routes).
+
+### Algorithm Choice
+Graphs represent connections between courier hubs. BFS finds routes with the fewest hops, while DFS identifies all reachable hubs.
+
+---
+
+## TASK 4 – SLIDING WINDOW
+
+**Objective:** Find the continuous 4-hour window with the highest average parcel count.
+
+### Algorithm
+1. Select the first four hourly parcel counts.
+2. Calculate their sum.
+3. Store the sum as the maximum sum.
+4. Remove the first value from the current window.
+5. Add the next value.
+6. Update the maximum sum if the new sum is greater.
+7. Calculate the average by dividing the maximum sum by 4.
+
+### Formula
+
+New Window Sum = Old Window Sum − Outgoing Value + Incoming Value
+
+Average = Maximum Window Sum / 4
+
+### Example Input
+
+`[100, 120, 150, 180, 200, 250, 300, 350, 400, 450, 500, 600, 700, 750, 800, 900, 850, 700, 600, 450]`
+
+### Output
+- Highest 4-hour window: `[700, 750, 800, 900]`
+- Starting hour: 13
+- Ending hour: 16
+- Total parcels: 3150
+- Highest average: 787.5 parcels
+
+### Explanation
+Sliding Window avoids calculating the sum of every group from scratch. It updates the previous window sum by subtracting the outgoing value and adding the incoming value.
+
+### Time Complexity
+- Brute force: O(n × k)
+- Sliding Window: O(n)
+
+Here, n is the number of hourly counts and k is the window size (4).
+
+### Algorithm Choice
+Sliding Window is suitable for finding the highest average over a fixed number of consecutive hours efficiently.
+
+---
+
+## TASK 5 – TWO POINTERS
+
+**Objective:** Check whether a delivery route description is a palindrome, ignoring uppercase/lowercase differences and separators.
+
+### Algorithm
+1. Read the route description.
+2. Remove separators such as spaces, hyphens and commas.
+3. Convert all characters to uppercase.
+4. Set the left pointer to the first character.
+5. Set the right pointer to the last character.
+6. Compare both characters.
+7. If they differ, return False.
+8. Otherwise, move the left pointer forward and the right pointer backward.
+9. If all characters match, return True.
+
+### Example
+
+Original route: `H1-H2-H3-H2-H1`
+
+Cleaned route: `H1H2H3H2H1`
+
+Result: True (Palindrome)
+
+Other examples:
+- `H1-H2-H3-H4` → False
+- `H1, h2, H1` → True
+- `H1 -> H2 -> H1` → True
+
+### Explanation
+Two Pointers compare characters from opposite ends and move towards the centre. This verifies whether the cleaned route reads the same in both directions.
+
+### Time Complexity
+- Cleaning the route: O(n)
+- Two-pointer comparison: O(n)
+- Overall: O(n)
+
+### Algorithm Choice
+Two Pointers is suitable for palindrome checking because it compares characters directly without requiring a reversed copy.
+
+---
+
+## FINAL ALGORITHM DECISION TABLE
+
+| Task | Algorithm | Purpose |
+|---|---|---|
+| 1 | BST | Insert and search hub codes |
+| 2 | Hash Map | Detect duplicate parcel scans |
+| 3 | BFS | Find shortest route |
+| 3 | DFS | Find reachable hubs |
+| 4 | Sliding Window | Find highest 4-hour average |
+| 5 | Two Pointers | Check palindrome route |
+
+## OVERALL TIME COMPLEXITY
+
+| Algorithm | Time Complexity |
+|---|---|
+| BST insertion/search | Average O(log n), worst O(n) |
+| BST height calculation | O(n) |
+| Hash Map operations | Average O(1) |
+| Duplicate detection | Average O(n) overall |
+| BFS | O(V + E) |
+| DFS | O(V + E) |
+| Sliding Window | O(n) |
+| Two Pointers | O(n) |
+
+## CONCLUSION
+
+The courier company can use these data structures and algorithms to optimise its delivery operations. BST supports hub-code management, Hash Maps detect duplicate parcel scans, Graph algorithms identify efficient routes and reachable hubs, Sliding Window analyses peak parcel traffic, and Two Pointers verifies palindrome delivery routes.
+
+These algorithms improve data processing efficiency and support better courier network management.

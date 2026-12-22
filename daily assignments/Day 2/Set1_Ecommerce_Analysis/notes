@@ -1,0 +1,25 @@
+2. Final decision table
+Task	Problem	Data structure / Algorithm	Reason
+1	Category browsing	BST	Efficient searching and sorted traversal
+2	SKU lookup	Hash Table	Fast key-based lookup
+2	Collision handling	Chaining	Stores multiple keys at the same index
+2	Built-in lookup	Dictionary	Optimized key-value lookup
+3	Service dependencies	Graph	Represents relationships between services
+3	Deployment order	Topological Sort	Ensures dependencies are respected
+3	Circular dependency	DFS	Detects dependency cycles
+4	Peak traffic	Sliding Window	Finds maximum continuous 3-hour traffic
+5	Gift-card pairs	Two Pointers	Finds matching pairs in a sorted array
+3. Time complexity summary
+Algorithm	Time complexity
+BST Search	O(log n) average
+Hash Table Search	O(1) average
+Dictionary Lookup	O(1) average
+BFS	O(V + E)
+DFS	O(V + E)
+Topological Sort	O(V + E)
+Sliding Window	O(n)
+Two Pointers	O(n)
+4. Conclusion
+The project demonstrates how different data structures and algorithms can improve the performance of an e-commerce platform. Binary Search Trees support category management, hash tables enable fast SKU lookups, graphs manage microservice dependencies, sliding windows identify peak traffic periods, and two pointers efficiently identify matching order-value pairs.
+
+These techniques help improve searching efficiency, dependency management, traffic analysis and overall system performance.

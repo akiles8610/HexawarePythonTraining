@@ -1,0 +1,51 @@
+# Retail Banking Transaction Review – Day 1 Assignment
+
+## Objective
+To implement and compare searching, sorting, duplicate detection, Stack, Queue, and Divide-and-Conquer algorithms for a retail banking transaction system.
+
+## Task 1 – Searching Transaction IDs
+Implemented Linear Search and Binary Search to locate transaction IDs in a sorted dataset of 100,000 records.
+
+- Linear Search checks elements one by one.
+- Binary Search repeatedly divides the search range into two halves.
+- Binary Search is more efficient for sorted transaction IDs.
+
+## Task 2 – Sorting Customer Statements
+Implemented Insertion Sort and Merge Sort to arrange transactions by posting date.
+
+- Insertion Sort is suitable for smaller datasets.
+- Merge Sort is efficient for large datasets.
+- Both implementations are stable, preserving the original order of transactions with equal posting dates.
+
+## Task 3 – Duplicate Transaction Detection
+Used a Dictionary (Hash Map) to identify transactions with the same account ID, amount, and merchant within 60 seconds.
+
+A hash-based structure provides efficient average lookup and insertion.
+
+## Task 4 – Stack and Queue
+Implemented both data structures manually without using library collections.
+
+- Queue follows FIFO and manages the manual-review backlog.
+- Stack follows LIFO and reverses the most recent adjustment.
+
+## Task 5 – Minimum and Maximum Transaction Amounts
+Implemented Brute Force and Divide-and-Conquer approaches.
+
+Both methods find the minimum and maximum transaction amounts. Divide and Conquer divides the dataset into smaller parts and combines their results.
+
+## Complexity Comparison
+
+| Task | Algorithm | Best | Average | Worst | Extra Space |
+|---|---|---|---|---|---|
+| Searching | Linear Search | O(1) | O(n) | O(n) | O(1) |
+| Searching | Binary Search | O(1) | O(log n) | O(log n) | O(1) |
+| Sorting | Insertion Sort | O(n) | O(n²) | O(n²) | O(n) including copy |
+| Sorting | Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Duplicate Detection | Hash Map | O(n) average total | O(n) average total | O(n²) theoretical total | O(n) |
+| Queue | Manual Queue | O(1) enqueue | O(n) dequeue | O(n) dequeue | O(n) |
+| Stack | Manual Stack | O(1) push/pop | O(1) push/pop | O(1) push/pop | O(n) |
+| Min/Max | Brute Force | O(n) | O(n) | O(n) | O(1) |
+| Min/Max | Divide and Conquer | O(n) | O(n) | O(n) | O(log n) |
+
+## Conclusion
+This assignment demonstrates how different data structures and algorithms solve practical banking problems. Binary Search improves transaction lookup, Merge Sort efficiently organizes statements, Hash Maps help detect duplicate postings, Stack and Queue manage banking operations, and Divide and Conquer finds transaction limits efficiently.

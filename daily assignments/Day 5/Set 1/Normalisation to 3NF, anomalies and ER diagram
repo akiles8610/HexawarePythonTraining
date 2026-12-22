@@ -1,0 +1,80 @@
+The retailer stores everything in one spreadsheet:
+SKU	Product	Category	Supplier	Supplier Phone	Warehouse	Quantity	Reorder Level
+P101	Laptop	Electronics	ABC Suppliers	9876543210	Chennai	20	5
+P102	Mouse	Accessories	XYZ Suppliers	9876543211	Chennai	50	10
+P101	Laptop	Electronics	ABC Suppliers	9876543210	Coimbatore	15	5
+P103	Keyboard	Accessories	XYZ Suppliers	9876543211	Chennai	30	8
+Problem: The same product and supplier information is repeated whenever products are stored in different warehouses.
+
+We need to divide this spreadsheet into smaller related tables.
+2. Understand the normalisation
+Normalisation is the process of organising data into tables to reduce duplication and avoid data anomalies.
+- 1NF: Each column must contain atomic (single) values. No repeating groups.
+- 2NF: Must satisfy 1NF and every non-key attribute must depend on the entire candidate key.
+- 3NF: Must satisfy 2NF and eliminate transitive dependencies.
+Our target is 3NF.
+3. Identify the anomalies
+There are three main anomalies in the original spreadsheet.
+Anomaly	Explanation	Example
+Insert anomaly	Cannot insert some information independently.	Cannot add a new supplier without a product.
+Update anomaly	Same information must be updated in multiple rows.	Changing ABC Suppliers' phone number requires updating every matching row.
+Delete anomaly	Deleting one record may accidentally remove other important information.	Deleting the last product supplied by ABC may also delete its supplier details.
+4. Divide the spreadsheet into 3NF tables
+We will create five tables.
+
+Table 1 – Category
+CategoryID (PK)	CategoryName
+1	Electronics
+2	Accessories
+Table 2 – Supplier
+SupplierID (PK)	SupplierName	SupplierPhone
+1	ABC Suppliers	9876543210
+2	XYZ Suppliers	9876543211
+Table 3 – Product
+SKU (PK)	ProductName	CategoryID (FK)	SupplierID (FK)
+P101	Laptop	1	1
+P102	Mouse	2	2
+P103	Keyboard	2	2
+Table 4 – Warehouse
+WarehouseID (PK)	WarehouseName
+1	Chennai
+2	Coimbatore
+Table 5 – Inventory
+SKU (PK, FK)	WarehouseID (PK, FK)	Quantity	ReorderLevel
+P101	1	20	5
+P101	2	15	5
+P102	1	50	10
+P103	1	30	8
+Notice that Inventory uses a composite primary key consisting of SKU and WarehouseID.
+
+This ensures that the same product can exist in multiple warehouses, but cannot have duplicate inventory entries for the same warehouse.
+
+
+
+
+CATEGORY
+   |
+   | 1 : Many
+   |
+ PRODUCT -------- SUPPLIER
+   |                 |
+   |                 |
+   | 1 : Many        | 1 : Many
+   |
+INVENTORY
+   |
+   | Many : 1
+   |
+WAREHOUSE
+
+1. Category → Product: One-to-Many.
+2. Supplier → Product: One-to-Many.
+3. Product → Inventory: One-to-Many.
+4. Warehouse → Inventory: One-to-Many.
+6. Final 3NF structure
+Table	Primary Key	Foreign Key
+Category	CategoryID	None
+Supplier	SupplierID	None
+Product	SKU	CategoryID, SupplierID
+Warehouse	WarehouseID	None
+Inventory	SKU + WarehouseID	SKU, WarehouseID

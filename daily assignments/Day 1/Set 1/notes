@@ -1,0 +1,50 @@
+# Day 1 – Problem Solving Techniques and Data Structures – I
+## Set 1 – Retail Order Desk
+
+### 1. Objective
+The objective of this task is to develop efficient solutions for managing retail orders using algorithms and data structures. The implementation focuses on searching, sorting, duplicate detection, order management, and refund calculation using Python.
+
+### 2. Implementation and Algorithms
+
+**1. Linear Search and Binary Search**
+
+Linear Search checks each order one by one to find the required order ID. Binary Search repeatedly divides the sorted dataset into two halves to locate an order. Both algorithms were implemented and tested using 50,000 order records generated in a CSV file. Binary Search performed faster because it requires fewer comparisons.
+
+- Linear Search: O(n)
+- Binary Search: O(log n)
+
+**2. Sorting Techniques**
+
+Bubble Sort and Merge Sort were implemented to arrange orders by amount in descending order. Bubble Sort compares adjacent elements and swaps them when necessary. Merge Sort divides the array into smaller parts, sorts them, and merges them. Their performance was compared with Python's built-in sorting function using 10,000 records.
+
+- Bubble Sort: O(n²)
+- Merge Sort: O(n log n)
+- Built-in Sort: O(n log n)
+
+**3. Duplicate Order Detection**
+
+A Python Set was used to identify duplicate orders based on customer ID, amount, and order creation time within the same minute. A combined key was created using these three values. If the key already existed in the set, the order was identified as a duplicate.
+
+- Time Complexity: O(n) average
+- Space Complexity: O(n)
+
+**4. Stack and Queue Implementation**
+
+A custom Stack was implemented to support undo operations for order edits. It follows the LIFO (Last In, First Out) principle. A custom Queue was implemented to manage warehouse dispatch orders using the FIFO (First In, First Out) principle. Their operations were compared with Python's built-in List and Deque structures.
+
+- Stack Push and Pop: O(1)
+- Custom Queue Enqueue: O(1)
+- Custom Queue Dequeue: O(n)
+- Built-in Deque Enqueue and Dequeue: O(1)
+
+**5. Greedy Algorithm and Dynamic Programming**
+
+The Coin Change problem was solved using Greedy and Dynamic Programming approaches. Greedy selects the largest possible denomination at each step. However, it does not always provide the minimum number of coins. Dynamic Programming stores solutions to smaller problems and uses them to find the optimal result.
+
+- Greedy: O(A + N) for the implemented approach
+- Dynamic Programming: O(A × N)
+- A = Amount, N = Number of denominations
+
+### 3. Conclusion
+
+All five tasks were implemented successfully using Python. This exercise helped understand algorithm efficiency, time and space complexity, and the practical applications of data structures. It also demonstrated how selecting suitable algorithms improves the performance of real-world order management systems.

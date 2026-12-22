@@ -1,0 +1,20 @@
+1. Final decision table
+Task	Technique	Purpose
+Claim ID management	Binary Search Tree (BST)	Insert and search claim IDs
+Sorted claim display	Inorder traversal	Display claim IDs in ascending order
+Duplicate detection	Hashing (Set)	Identify duplicate claims
+Duplicate formatting	Normalization	Handle case and spacing differences
+Approval workflow	Directed Graph	Represent claim-processing stages
+Shortest approval path	BFS	Find the shortest route
+Circular dependency	DFS	Detect cycles in the workflow
+Claim spike analysis	Sliding Window	Find the longest consecutive high-claim period
+Regional claim merging	Two Pointers	Merge two sorted claim lists
+2. Time complexity summary
+Technique	Time Complexity
+BST insertion/search	Average O(log n), worst O(n)
+BST traversal	O(n)
+Hashing	Average O(1) per lookup; O(n) overall
+BFS	O(V + E)
+DFS cycle detection	O(V + E)
+Sliding Window	O(n)
+Two Pointers	O(n + m)
