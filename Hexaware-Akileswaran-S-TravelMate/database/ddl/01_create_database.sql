@@ -1,0 +1,5 @@
+IF DB_ID('TravelMateDB') IS NULL
+BEGIN
+    CREATE DATABASE TravelMateDB;
+END;
+GO
